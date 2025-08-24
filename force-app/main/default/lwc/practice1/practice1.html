@@ -1,0 +1,12 @@
+<template>
+  <template if:true={jobOpenings}>
+    <template for:each={jobOpenings} for:item="job">
+      <c-job-card
+        key={job.Id}
+        title={job.Job_Title__c}
+        location={job.Location__c}
+        department={job.Department__c}
+      ></c-job-card>
+    </template>
+  </template>
+</template>

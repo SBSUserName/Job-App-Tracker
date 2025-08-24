@@ -1,0 +1,30 @@
+<template>
+  <lightning-card title="Job Openings">
+    <c-job-opening-filter
+      filterfieldlabel="Filter By Department"
+      filterfieldapiname="Department__c"
+      onvaluechange={handleDepartmentChange}
+    ></c-job-opening-filter>
+
+    <c-job-opening-filter
+      filterfieldlabel="Filter By Location"
+      filterfieldapiname="Location__c"
+      onvaluechange={handleLocationChange}
+    ></c-job-opening-filter>
+
+    <div class="slds-p-horizontal_medium slds-p-vertical_medium">
+      <template if:true={jobOpenings}>
+        <lightning-datatable
+          key-field="Id"
+          data={jobOpenings}
+          columns={columns}
+          hide-checkbox-column="true"
+        >
+        </lightning-datatable>
+      </template>
+      <template if:true={error}>
+        <p class="slds-text-color_error">Error loading job openings.</p>
+      </template>
+    </div>
+  </lightning-card>
+</template>
